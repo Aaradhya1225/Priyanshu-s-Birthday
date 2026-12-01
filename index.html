@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday, My Baby 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Caveat:wght@500;700&family=Lora&display=swap" rel="stylesheet">
+<style>
+:root{--blush:#f9d5db;--burg:#6d1a36;--cream:#fff6ea;--lav:#d9cdf0;--peach:#ffd9c0;--gold:#c9a24a;--ink:#3b1522}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Lora,Georgia,serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:var(--burg)}
+.hand{font-family:Caveat,cursive;font-size:1.35rem}
+section{padding:90px 6vw 70px;min-height:70vh;position:relative}
+section:nth-of-type(odd){background:linear-gradient(160deg,var(--cream),var(--blush))}
+section:nth-of-type(even){background:linear-gradient(160deg,var(--lav),var(--peach))}
+section>h2{font-size:clamp(2rem,5vw,3.2rem);text-align:center}
+.sub{text-align:center;margin:6px auto 34px;opacity:.8}
+button{font:inherit;cursor:pointer;border:0;border-radius:40px;padding:12px 26px;background:var(--burg);color:var(--cream);transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 20px #6d1a3655}
+button:focus-visible{outline:3px solid var(--gold)}
+.paper{background:#fffdf7;border-radius:6px;box-shadow:0 10px 30px #6d1a3633;padding:26px;background-image:repeating-linear-gradient(transparent 0 31px,#f1d9dd 32px)}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:99}
+.heart{position:fixed;bottom:-30px;pointer-events:none;z-index:1;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle,var(--blush),var(--burg));display:grid;place-items:center;text-align:center;color:var(--cream);transition:opacity 1s,transform 1s}
+#intro h1{color:var(--cream);font-size:clamp(2.4rem,9vw,5rem)}
+#intro.gone{opacity:0;transform:scale(1.4);pointer-events:none}
+.env{width:240px;height:160px;background:var(--peach);margin:28px auto;position:relative;border-radius:6px;cursor:pointer;box-shadow:0 20px 40px #0004;animation:bob 3s ease-in-out infinite}
+.env:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 50%,#f5b89a 50%) ,linear-gradient(225deg,transparent 50%,#f5b89a 50%);border-radius:6px}
+.flap{position:absolute;top:0;left:0;width:100%;height:85px;background:#f0a98d;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:2}
+.seal{position:absolute;left:50%;top:62px;transform:translateX(-50%);font-size:34px;z-index:3;transition:opacity .4s}
+.env.open .flap{transform:rotateX(180deg)}.env.open .seal{opacity:0}
+@keyframes bob{50%{transform:translateY(-10px)}}
+/* nav */
+nav{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:40;background:#fffdf7ee;border-radius:40px;padding:6px 10px;display:flex;gap:2px;max-width:94vw;overflow-x:auto;box-shadow:0 6px 20px #6d1a3633}
+nav a{color:var(--burg);text-decoration:none;padding:6px 11px;border-radius:30px;font-size:.85rem;white-space:nowrap}nav a:hover{background:var(--blush)}
+/* hero */
+#top{min-height:100vh;display:grid;place-items:center;text-align:center}
+#top h1{font-size:clamp(3rem,12vw,8rem);line-height:1}
+/* timeline */
+.tl{max-width:760px;margin:auto;border-left:3px dashed var(--gold);padding-left:26px}
+.tl article{margin:0 0 22px;position:relative}.tl article:before{content:"♥";position:absolute;left:-39px;top:6px;color:var(--burg);background:var(--cream);border-radius:50%}
+.tl button{background:#fffdf7;color:var(--burg);text-align:left;width:100%;border-radius:10px;box-shadow:0 4px 14px #6d1a3622}
+.tl .body{max-height:0;overflow:hidden;transition:max-height .6s}.tl .open .body{max-height:520px}
+.tl img{width:100%;max-width:300px;border:10px solid #fff;transform:rotate(-2deg);margin:14px 0 6px;box-shadow:0 6px 16px #0003}
+/* gallery */
+.gal{display:flex;flex-wrap:wrap;gap:26px;justify-content:center}
+.pol{background:#fff;padding:12px 12px 8px;width:220px;box-shadow:0 8px 22px #0003;transition:transform .3s;cursor:pointer;text-align:center;border:0;color:var(--ink);border-radius:2px}
+.pol img{width:100%;height:210px;object-fit:cover;display:block}
+.pol:hover{transform:rotate(0) scale(1.08)!important;z-index:2}
+#lb{position:fixed;inset:0;background:#2a0a14ee;z-index:80;display:none;place-items:center;text-align:center;color:#fff;padding:20px}
+#lb.on{display:grid}#lb img{max-width:90vw;max-height:70vh;border:14px solid #fff;animation:pop .4s}
+@keyframes pop{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+/* letter */
+#letter .paper{max-width:680px;margin:auto;min-height:120px;white-space:pre-wrap;font-family:Caveat,cursive;font-size:1.5rem;line-height:32px;display:none}
+#letter .paper.on{display:block;animation:pop .6s}
+.center{text-align:center;margin-bottom:20px}
+/* open when */
+.ow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:960px;margin:auto}
+.ow button{background:var(--peach);color:var(--burg);border-radius:6px;padding:34px 12px;font-family:Caveat,cursive;font-size:1.4rem;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border:2px solid var(--gold)}
+.modal{position:fixed;inset:0;background:#2a0a1499;z-index:80;display:none;place-items:center;padding:20px}.modal.on{display:grid}
+.modal .paper{max-width:520px;width:100%;animation:pop .5s;font-family:Caveat,cursive;font-size:1.5rem;line-height:32px}
+/* surprise */
+.sb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sb button{background:var(--lav);color:var(--burg)}
+#sres{max-width:560px;margin:30px auto 0;text-align:center;font-size:1.4rem;min-height:120px;font-family:Caveat,cursive}
+#sres.pulse{animation:pop .5s}
+/* cake */
+.cake{width:260px;margin:auto;position:relative;height:250px;user-select:none}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 6px 6px}
+.t1{width:240px;height:80px;bottom:0;background:var(--burg)}.t2{width:170px;height:70px;bottom:80px;background:#e98aa2}.t3{width:100px;height:50px;bottom:150px;background:var(--cream);border:2px solid var(--gold)}
+.can{position:absolute;bottom:200px;width:10px;height:42px;background:var(--gold);border-radius:3px;cursor:pointer;border:0;padding:0}
+.fl{position:absolute;top:-24px;left:-3px;width:16px;height:22px;background:radial-gradient(#fff,#ffb703 60%,#fb5607);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fl .3s infinite alternate;transition:opacity .4s,transform .4s}
+.can.out .fl{opacity:0;transform:translateY(-14px) scale(.2)}
+@keyframes fl{to{transform:scale(1.15,.9) rotate(4deg)}}
+#wish{text-align:center;margin-top:24px;font-size:1.5rem;min-height:70px;font-family:Caveat,cursive}
+/* quiz */
+.card{max-width:620px;margin:auto;background:#fffdf7;padding:28px;border-radius:18px;box-shadow:0 10px 30px #6d1a3633;text-align:center}
+.card .opt{display:block;width:100%;margin:8px 0;background:var(--blush);color:var(--burg)}
+.card .opt.pick{background:var(--burg);color:#fff}
+#qf{min-height:48px;font-style:italic;margin-top:8px}
+/* reasons */
+.jar{text-align:center}.jar .note{max-width:520px;margin:24px auto;min-height:110px;font-size:1.35rem;font-family:Caveat,cursive;transform-origin:top}
+.bar{max-width:420px;height:12px;background:#fff8;border-radius:10px;margin:14px auto 4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--burg),var(--gold));transition:width .5s}
+/* stars */
+#stars{background:linear-gradient(#150a2b,#3a1450)!important;color:#fff;overflow:hidden}
+#stars h2{color:#ffe9b0}
+.sky{position:relative;max-width:900px;height:380px;margin:auto}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.star{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);background:none;color:#ffe9b0;padding:0;font-size:22px;animation:tw 2.4s infinite alternate;text-shadow:0 0 12px #ffe9b0}
+@keyframes tw{from{opacity:.55}to{opacity:1;transform:translate(-50%,-50%) scale(1.25)}}
+.shoot{position:absolute;width:90px;height:2px;background:linear-gradient(90deg,#fff,transparent);top:20px;left:-100px;animation:sh 7s linear infinite;transform:rotate(25deg)}
+@keyframes sh{to{left:110%;top:200px}}
+#smsg{text-align:center;min-height:80px;margin-top:18px;font-family:Caveat,cursive;font-size:1.5rem}
+/* music */
+#music{position:fixed;right:12px;bottom:12px;z-index:45;background:#fffdf7;border-radius:40px;padding:6px 8px 6px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px #0003;font-size:.85rem;max-width:230px}
+#end{text-align:center;display:grid;place-items:center;min-height:90vh}
+#end h2{font-size:clamp(2.4rem,8vw,5.5rem)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="fx"></canvas>
+
+<div id="intro"><div>
+ <p class="hand">a little universe made just for you</p>
+ <h1>Priyanshu</h1>
+ <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope"><div class="flap"></div><div class="seal">💌</div></div>
+ <button id="enter" style="background:var(--cream);color:var(--burg)">Open your gift</button>
+</div></div>
+
+<nav id="nav"></nav>
+<div id="music"><span id="mt">♪ our song</span><button id="mb" aria-label="Play or pause">▶</button></div>
+<audio id="au" loop></audio>
+
+<section id="top"><div>
+ <p class="hand" id="heroSub">Happy Birthday · 2nd December</p>
+ <h1 id="heroName" title="psst… tap me a few times">Priyanshu</h1>
+ <p class="sub">Scroll down. Everything here is yours. ♡</p>
+</div></section>
+<section id="story"><h2>Our Story</h2><p class="sub">Tap a memory to open it.</p><div class="tl" id="tl"></div></section>
+<section id="gallery"><h2>Our Polaroids</h2><p class="sub">Tap any photo to look closer.</p><div class="gal" id="gal"></div></section>
+<section id="letter"><h2>A Letter For You</h2><p class="sub">&nbsp;</p>
+ <div class="center"><button id="lbtn">Break the seal 💌</button></div><div class="paper" id="lp"></div></section>
+<section id="openwhen"><h2>Open When…</h2><p class="sub">Little envelopes for every kind of day.</p><div class="ow" id="ow"></div></section>
+<section id="surprise"><h2>Surprise Me</h2><p class="sub">Pick one. No repeats until you've seen them all.</p><div class="sb" id="sb"></div><div id="sres">…</div></section>
+<section id="cake"><h2>Make a Wish</h2><p class="sub">Tap each flame to blow it out.</p>
+ <div class="cake" id="ck"><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div></div>
+ <div id="wish"></div><div class="center"><button id="relight" style="display:none">Light them again 🕯️</button></div></section>
+<section id="quiz"><h2>How Well Do You Know Us?</h2><p class="sub">&nbsp;</p><div class="card" id="qc"></div></section>
+<section id="reasons"><h2>100 Reasons I Love You</h2><div class="jar"><p class="sub">Pull a note from the jar.</p>
+ <div class="paper note" id="rn">🫙</div><button id="rb">Pull a note</button>
+ <div class="bar"><i id="rbar"></i></div><p id="rc"></p></div></section>
+<section id="stars"><h2>Our Constellation</h2><p class="sub">Every star holds something for you.</p>
+ <div class="sky" id="sky"><div class="shoot"></div><svg id="lines"></svg></div><div id="smsg"></div></section>
+<section id="end"><div><p class="hand">the last page</p><h2>Happy Birthday, Priyanshu</h2>
+ <p class="sub">You are so, so loved. Today and always.</p><button id="fin">One last surprise ✨</button><p id="finmsg" class="hand" style="margin-top:20px"></p></div></section>
+
+<div id="lb"><div><img id="lbi" alt=""><p class="hand" id="lbc"></p><button id="lbx">Close</button></div></div>
+<div class="modal" id="md"><div><div class="paper" id="mp"></div><div class="center" style="margin-top:14px"><button id="mx">Close</button></div></div></div>
+
+<script>
+/* =====================================================================
+   ✏️ EDIT YOUR CONTENT HERE — everything on the site comes from this block
+   ===================================================================== */
+const C={
+ name:"Priyanshu",
+ /* Song: put an mp3 in this folder and set the file name. Leave "" to hide errors. */
+ song:{file:"Alfaaz Hamza Malik 720p, h264.mp3",title:"♪ Alfaaz"},
+
+ /* TIMELINE — photo: "photos/t1.jpg" (or "" for a placeholder) */
+ timeline:[
+  {date:"[1st january 2022]",title:"The day we met",text:"[1st january 2022]",photo:"photos/WhatsApp Image 2026-12-01 at 10.15.24 PM (1).jpeg"},
+  {date:"[22 June 2024]",title:"Our first date",text:"[22 June 2024]",photo:"photos/WhatsApp Image 2026-12-01 at 10.15.23 PM (1).jpeg"},
+  {title:"A funny moment",text:"[every moment spent with you is full of laughter.]",photo:"photos/WhatsApp Image 2026-12-01 at 10.15.24 PM.jpeg"},
+  {title:"The day I knew",text:"[the best date was the recent date we went to]",photo:"photos/WhatsApp Image 2026-12-01 at 10.15.25 PM (1).jpeg"},
+  {title:"A milestone",text:"[kissing you everytime i look into your eyes]",photo:"photos/WhatsApp Image 2026-12-01 at 10.15.27 PM.jpeg"}
+ ],
+ /* GALLERY — photo: "photos/1.jpg". Empty = placeholder */
+ gallery:[
+  {photo:"photos/WhatsApp Image 2026-12-01 at 10.15.22 PM (1).jpeg",cap:"[You look very very hot baby!]",date:"[18/10/2026]"},
+  {photo:"photos/WhatsApp Image 2026-12-01 at 10.15.23 PM (1).jpeg",cap:"[small dates like this i love them with you !!]",date:"[21/07/2026]"},
+  {photo:"photos/WhatsApp Image 2026-12-01 at 10.15.26 PM.jpeg",cap:"[our fav date i know]",date:"[16/11/2026]"},
+  {photo:"photos/WhatsApp Image 2026-12-01 at 10.15.28 PM.jpeg",cap:"[look at me how happy you make me everytime]",date:"[16/11/2026]"},
+  {photo:"photos/WhatsApp Image 2026-12-01 at 10.15.27 PM.jpeg",cap:"[awwwww cutuuu!!]",date:"[16/11/2026]"},
+  
+ ],
+ /* LOVE LETTER */
+ letter:"My Priyanshu,\n\n[So Baby, i love you the most and happiest birthday to the love of my life.. \n i can't tell you howwww much i love you bccha i know baby ham door hain but still i am with you andd yayy..!! its your birthday\n enjoy the day to the fullest mera bccha mera pyara baby \n I LOVE YOU BABY]\n\nHappy Birthday, my love.\n\nForever yours,\n[Pinnu Baby]",
+ /* OPEN WHEN */
+ openWhen:[
+  ["Open when you miss me","[all kissises to you bccha ]"],["Open when you are sad","[i am standing right behind you bccha whenever you need me]"],
+  ["Open when you're overthinking","[you are the bestest baby and the strongest]"],["Open when you need a hug","[i am there to hug you kiss you on your forehea when you feel low]"],
+  ["Open when you want to laugh","[tu mera chota mota aadmi hi rhega hmesha heheheh]"],["Open when you need a reminder of how much I love you","[me hmesha hu no one can come between us bcchaaa]"],
+  ["Open when you've had a bad day","[it's okay bad days are the reflection of how strong you are baby meri]"]
+ ],
+ /* SURPRISE BUTTONS — add as many lines as you like to each list */
+ surprise:{
+  "A reason I love you":["[Your ass]","[Your eyes]","[the way you love me cutu]"],
+  "A compliment":["[you are damn handsome baby ]","[Don;t let anyone put you down ]","[you are the most hardworking person i have ever seen]"],
+  "Something funny":["[you knw wht i love staring at yout ass heheh]"],
+  "A memory":["[our first kiss omg]",],
+  "A promise":["[i am never leaving your side]","[standing in support forever]","[idc who stayed or not but i'll always be there for you]"],
+  "Something romantic":["[i love when you make me smile,]","[i love when you kiss me]","[i love when you hug me]"],
+  "Something silly":["Beep boop. This is a love robot reminding you to drink water. 🤖","Breaking news: you are extremely huggable.","Your nose called. It wants a kiss."]
+ },
+ wish:"Happy Birthday, Priyanshu! May this year be as wonderful as you make everything for me. 🎂",
+ /* QUIZ — a = answers, f = funny feedback for each answer (same order) */
+ quiz: [
+  {
+    q: "[date of our anniversary #1]",
+    a: ["[22/10/22]", "[29/10/23]", "[29/10/22]"],
+    ok: 0,
+    f: [
+      "tereko itna bhi yaad nhi",
+      "Aww, wrong date! But I still love you! 🥹",
+      "Yayyy! You remember our special day! ❤️",
+    ]
+  },
+  {
+    q: "[when i proposed you #2]",
+    a: ["[06/11/22]", "[07/10/22]", "[25/10/22]"],
+    ok: 1,
+    f: [
+      "Yesss! You remember the day I proposed! 💍❤️",
+      "Not this date, silly! Try remembering that moment! ❤️",
+      "A little memory test failed! I still love you! 🥹"
+    ]
+  },
+  {
+    q: "[when we went on our first date #3]",
+    a: ["[22/06/24]", "[24/05/23]", "[3/06/24]"],
+    ok: 2,
+    f: [
+      "Perfect! You remember our first date! ❤️",
+      "Nope! Remember our first date again! 💗",
+      "Aww, not quite! Think about that special day! 🥹",
+      
+    ]
+  }
+],
+ 
+ quizResults:["We need a date night to refresh your memory. 😘","Pretty good! You clearly pay attention.","Perfect score. You know me far too well. 💖"],
+ /* 100 REASONS — write your own first; leftover slots fill with placeholders */
+ reasons:[
+  "You make ordinary days feel like little celebrations.",
+  "Your smile is my favourite place to land.",
+  "You make me braver than I thought I was.",
+  "You listen like what I say matters, because to you it does.",
+  "Home feels like wherever you are.",
+  "You make me laugh when I least expect it.",
+  "You are kind even when nobody is watching.",
+  "You make the future look exciting.",
+  "You somehow make my worst days a little less terrible.",
+  "I love the way you look at me.",
+  "You make me feel loved without having to ask for it.",
+  "Your hugs feel like the world is finally quiet.",
+  "You know how to make me smile even when I am stubbornly trying not to.",
+  "I love how comfortable I am being completely myself around you.",
+  "You are my favourite notification.",
+  "I love the way your voice makes me feel calm.",
+  "You make even the most boring conversations interesting.",
+  "I love how we can laugh at the stupidest things together.",
+  "You make me feel special in the smallest ways.",
+  "I love how your presence alone can change my mood.",
+  "You are someone I can tell my most random thoughts to.",
+  "I love how you remember little things about me.",
+  "You make me feel safe enough to be vulnerable.",
+  "I love the way you get excited about things you care about.",
+  "You make me believe that love can be both peaceful and exciting.",
+  "I love how we have our own little world.",
+  "You are the person I want to share every silly meme with.",
+  "I love how you make me feel understood.",
+  "You never fail to make me feel like I have someone in my corner.",
+  "I love your laugh, especially when I am the reason behind it.",
+  "You make my heart feel things I cannot explain properly.",
+  "I love the way you tease me.",
+  "You are my favourite person to annoy.",
+  "I love how much meaning the smallest moments with you hold.",
+  "You make me want to become a better version of myself.",
+  "I love how we have grown together.",
+  "You make me feel loved in ways I never knew I needed.",
+  "I love the way you say my name.",
+  "You make even silence feel comfortable.",
+  "I love how you can be both my peace and my chaos.",
+  "You are the first person I want to tell when something exciting happens.",
+  "I love sharing my little victories with you.",
+  "You make me feel less alone in this world.",
+  "I love how you can turn a bad day around without even trying.",
+  "You are adorable even when you do not realise it.",
+  "I love your little habits, even the ones I pretend to complain about.",
+  "You make me feel like I am worth loving.",
+  "I love the way you care about the people who matter to you.",
+  "You make me smile at my phone like an idiot.",
+  "I love how every memory with you feels worth keeping.",
+  "You are the person I want beside me when life gets difficult.",
+  "I love how you make me feel appreciated.",
+  "You make me look forward to things I would otherwise never think about.",
+  "I love how we can be ridiculous together.",
+  "You are the best part of so many of my days.",
+  "I love how your existence has become such a beautiful part of mine.",
+  "You make me feel butterflies even after all this time.",
+  "I love the way you hold my hand.",
+  "You are someone I never get tired of talking to.",
+  "I love how you make me feel when we are together.",
+  "You make my heart choose you over and over again.",
+  "I love how you are uniquely you.",
+  "You make me want to make memories that we will laugh about years from now.",
+  "I love how we have little jokes nobody else understands.",
+  "You are the person I would choose for a hundred random adventures.",
+  "I love the way you make affection feel effortless.",
+  "You make me feel like the luckiest girl sometimes.",
+  "I love how you can make me blush with the simplest words.",
+  "You make me want to hold on to every little moment.",
+  "I love your imperfections because they make you human and real.",
+  "You are someone I genuinely admire.",
+  "I love how you make me feel even on days when I do not feel like myself.",
+  "You make me want to believe in all the beautiful things life has to offer.",
+  "I love that I get to know sides of you that not everyone gets to see.",
+  "You make every goodbye a little harder and every reunion sweeter.",
+  "I love the way you care for me in your own way.",
+  "You make me feel like love does not have to be complicated all the time.",
+  "I love how we have our own stories, memories and little traditions.",
+  "You are the person I want to make happy.",
+  "I love how your happiness makes me happy too.",
+  "You make me feel a kind of warmth that is difficult to put into words.",
+  "I love how you have become such an important part of my life.",
+  "You make me want to experience every season of life with you.",
+  "I love how you can make me laugh when I am being dramatic.",
+  "You are the person I want to share my midnight thoughts with.",
+  "I love how your presence makes things feel a little more okay.",
+  "You make me feel cherished.",
+  "I love the little ways you show that you care.",
+  "You are my favourite person to make absolutely no sense with.",
+  "I love how we keep making memories, even without planning to.",
+  "You make me excited about the little things in life.",
+  "I love how much I have learned about love through loving you.",
+  "You make me feel like I have found a beautiful little corner of the world in you.",
+  "I love how I can miss you even when we have just said goodbye.",
+  "You make me want to keep choosing love, even on the difficult days.",
+  "I love that I get to call you mine.",
+  "You make me feel like the universe gave me something I never want to take for granted.",
+  "I love who I am when I am with you.",
+  "I love you for all the things you are, all the things you are becoming, and all the little things that make you my Priyanshu."
+]
+ /* STARS — one message per star, add or remove freely (max ~12 looks best) */
+  , stars: [
+  "Remember when I was sitting on your lap and we were staring at those stars? I wish I could freeze that moment forever.",
+  "I promise to keep finding little reasons to choose you, even on the days when life isn't as beautiful or easy.",
+  "You are so much more wonderful than you give yourself credit for, and I hope you see yourself through my eyes someday.",
+  "I wish for us to keep growing, laughing, loving and finding our way back to each other, no matter where life takes us.",
+  "Somehow, among billions of people and countless possibilities, I got to love you. That will always mean something extraordinary to me.",
+  "I dream of a life where we look back at all our younger versions and smile at how far we've come together.",
+  "Thank you for giving me memories I replay in my head when I miss you, for being you, and for making my world a little softer.",
+],
+ /* Easter egg: tap his name in the hero 5 times */
+ egg:"You found the secret! I love you more than all the stars. ⭐",
+ finale:"Priyanshu, you are the best part of my world. Happy Birthday. ♥"
+};
+/* ============================ END OF EDIT AREA ============================ */
+
+const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const ph=(i,t='your photo here')=>{const c=['f9d5db','d9cdf0','ffd9c0'][i%3];return'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#${c}"/><text x="200" y="195" font-size="60" text-anchor="middle">♥</text><text x="200" y="250" font-size="22" text-anchor="middle" fill="#6d1a36" font-family="Georgia">${t}</text></svg>`)};
+const shuffleBag=arr=>{let bag=[];return()=>{if(!bag.length)bag=arr.map((_,i)=>i).sort(()=>Math.random()-.5);return arr[bag.pop()]}};
+
+/* nav */
+[["top","Home"],["story","Story"],["gallery","Photos"],["letter","Letter"],["openwhen","Open When"],["surprise","Surprises"],["cake","Cake"],["quiz","Quiz"],["reasons","100 Reasons"],["stars","Stars"],["end","End"]]
+ .forEach(([id,n])=>{const a=el('a','',n);a.href='#'+id;$('#nav').append(a)});
+$('#heroName').textContent=C.name;
+
+/* confetti + hearts */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[];
+const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();addEventListener('resize',fit);
+function confetti(n=140,x=innerWidth/2,y=innerHeight/2){const col=['#f9d5db','#c9a24a','#6d1a36','#d9cdf0','#ffd9c0','#e98aa2'];
+ for(let i=0;i<n;i++)P.push({x,y,vx:(Math.random()-.5)*14,vy:Math.random()*-13-2,c:col[i%6],s:5+Math.random()*6,r:Math.random()*6,l:140});
+ if(P.length===n)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l-->0);
+ P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});
+ if(P.length)requestAnimationFrame(loop)}
+function heart(x){const h=el('div','heart',['💗','💖','✨','🌸','💕'][Math.random()*5|0]);
+ h.style.left=(x??Math.random()*100)+'vw';h.style.fontSize=(14+Math.random()*20)+'px';h.style.animationDuration=(6+Math.random()*6)+'s';
+ document.body.append(h);setTimeout(()=>h.remove(),12000)}
+setInterval(()=>{if(!document.hidden)heart()},1800);
+addEventListener('click',e=>{for(let i=0;i<3;i++){const h=el('div','heart','♥');h.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;bottom:auto;color:#e98aa2;font-size:16px;animation-duration:2s;position:fixed;z-index:98`;
+ h.style.setProperty('margin-left',(Math.random()*40-20)+'px');document.body.append(h);setTimeout(()=>h.remove(),2100)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('#lb').classList.remove('on');$('#md').classList.remove('on')}});
+
+/* intro */
+function openGift(){$('#env').classList.add('open');confetti(220,innerWidth/2,innerHeight/2);for(let i=0;i<14;i++)setTimeout(()=>heart(),i*80);
+ setTimeout(()=>{$('#intro').classList.add('gone');scrollTo(0,0)},1500)}
+$('#enter').onclick=$('#env').onclick=openGift;
+$('#env').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openGift()};
+
+/* easter egg */
+let taps=0;$('#heroName').onclick=()=>{if(++taps===5){taps=0;confetti(100);modal(C.egg)}};
+
+/* modal */
+const modal=t=>{$('#mp').innerHTML=esc(t).replace(/\n/g,'<br>');$('#md').classList.add('on')};
+$('#mx').onclick=()=>$('#md').classList.remove('on');
+
+/* timeline */
+C.timeline.forEach((m,i)=>{const a=el('article'),b=el('button','',`<strong>${esc(m.date)}</strong> · ${esc(m.title)}`),d=el('div','body',`<p style="padding-top:10px">${esc(m.text)}</p><img src="${m.photo||ph(i,'memory photo')}" alt="${esc(m.title)}" onerror="this.src='${ph(i)}'">`);
+ b.onclick=()=>{a.classList.toggle('open');if(a.classList.contains('open'))heart(Math.random()*90)};a.append(b,d);$('#tl').append(a)});
+
+/* gallery */
+C.gallery.forEach((g,i)=>{const b=el('button','pol',`<img src="${g.photo||ph(i)}" alt="${esc(g.cap)}" onerror="this.src='${ph(i)}'"><p class="hand">${esc(g.cap)}</p><small>${esc(g.date)}</small>`);
+ b.style.transform=`rotate(${(i%2?1:-1)*(2+i%4)}deg)`;
+ b.onclick=()=>{$('#lbi').src=b.querySelector('img').src;$('#lbc').textContent=g.cap+' · '+g.date;$('#lb').classList.add('on')};$('#gal').append(b)});
+$('#lbx').onclick=()=>$('#lb').classList.remove('on');
+
+/* letter typewriter */
+let typed=false;$('#lbtn').onclick=()=>{const p=$('#lp');p.classList.add('on');if(typed)return;typed=true;$('#lbtn').style.display='none';let i=0;
+ (function t(){p.textContent=C.letter.slice(0,++i);if(i<C.letter.length)setTimeout(t,35)})()};
+
+/* open when */
+C.openWhen.forEach(([t,m])=>{const b=el('button','',`💌<br>${esc(t)}`);b.onclick=()=>modal(m);$('#ow').append(b)});
+
+/* surprises */
+const bags={};const all=[];
+Object.entries(C.surprise).forEach(([k,v])=>{bags[k]=shuffleBag(v);v.forEach(x=>all.push(k+': '+x))});
+const showS=(l,t)=>{const r=$('#sres');r.classList.remove('pulse');void r.offsetWidth;r.innerHTML=`<small>${esc(l)}</small><br>${esc(t)}`;r.classList.add('pulse');heart();heart()};
+Object.keys(C.surprise).forEach(k=>{const b=el('button','',esc(k));b.onclick=()=>showS(k,bags[k]());$('#sb').append(b)});
+const rb=el('button','','🎁 Random surprise');const allBag=shuffleBag(Object.keys(C.surprise).flatMap(k=>C.surprise[k].map(t=>[k,t])));
+rb.onclick=()=>{const[x,y]=allBag();showS(x,y);if(Math.random()<.25)confetti(60)};$('#sb').append(rb);
+
+/* cake */
+function cake(){const ck=$('#ck');ck.querySelectorAll('.can').forEach(x=>x.remove());$('#wish').textContent='';$('#relight').style.display='none';
+ [95,125,155].forEach(l=>{const c=el('button','can','<i class="fl"></i>');c.style.left=l+'px';c.setAttribute('aria-label','Blow out candle');
+  c.onclick=()=>{c.classList.add('out');if(!ck.querySelector('.can:not(.out)')){confetti(200,innerWidth/2,innerHeight/2);$('#wish').textContent=C.wish;$('#relight').style.display='inline-block'}};ck.append(c)})}
+cake();$('#relight').onclick=cake;
+
+/* quiz */
+let qi=0,score=0;
+function quiz(){const c=$('#qc');if(qi>=C.quiz.length){const r=C.quizResults,i=Math.min(r.length-1,Math.round(score/C.quiz.length*(r.length-1)));
+  c.innerHTML=`<h3>${score}/${C.quiz.length}</h3><p>${esc(r[i])}</p>`;const b=el('button','','Play again');b.onclick=()=>{qi=0;score=0;quiz()};c.append(b);if(score===C.quiz.length)confetti();return}
+ const q=C.quiz[qi];c.innerHTML=`<small>Question ${qi+1} of ${C.quiz.length}</small><h3 style="margin:8px 0 14px">${esc(q.q)}</h3>`;
+ q.a.forEach((a,i)=>{const b=el('button','opt',esc(a));b.onclick=()=>{if(c.dataset.done==qi)return;c.dataset.done=qi;b.classList.add('pick');if(i===q.ok)score++;
+  $('#qf').textContent=q.f[i];const n=el('button','',qi+1<C.quiz.length?'Next':'See result');n.onclick=()=>{qi++;quiz()};c.append(n)};c.append(b)});
+ const f=el('p','');f.id='qf';c.append(f)}
+quiz();
+
+/* 100 reasons */
+const R=[...C.reasons];while(R.length<100)R.push(`Reason #${R.length+1}: [write your own here]`);
+const seen=new Set(),rbag=shuffleBag(R.map((_,i)=>i));
+$('#rb').onclick=()=>{if(seen.size>=100){$('#rn').textContent='You found all 100. I could write 100 more. ♥';confetti();return}
+ let i;do i=rbag();while(seen.has(i));seen.add(i);const n=$('#rn');n.style.animation='none';void n.offsetWidth;n.style.animation='pop .5s';n.textContent=R[i];
+ $('#rbar').style.width=seen.size+'%';$('#rc').textContent=`${seen.size} of 100 discovered`;heart()};
+
+/* stars */
+const sky=$('#sky'),pts=C.stars.map((_,i)=>[8+i*(84/Math.max(1,C.stars.length-1)),(i%2?62:28)+Math.sin(i*2.1)*14]);
+$('#lines').setAttribute('viewBox','0 0 100 100');$('#lines').setAttribute('preserveAspectRatio','none');
+$('#lines').innerHTML=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffe9b055" stroke-width=".3" stroke-dasharray="1 1"/>`;
+for(let i=0;i<50;i++){const d=el('i');d.style.cssText=`position:absolute;left:${Math.random()*100}%;top:${Math.random()*100}%;width:2px;height:2px;background:#fff;opacity:${Math.random()}`;sky.append(d)}
+C.stars.forEach((m,i)=>{const s=el('button','star','★');s.style.left=pts[i][0]+'%';s.style.top=pts[i][1]+'%';s.style.animationDelay=(i*.3)+'s';s.setAttribute('aria-label','Star '+(i+1));
+ s.onclick=()=>{$('#smsg').textContent=m;s.style.color='#fff'};sky.append(s)});
+
+/* music */
+const au=$('#au');au.src=C.song.file;$('#mt').textContent=C.song.title;let on=false;
+$('#mb').onclick=()=>{if(on){au.pause();on=false;$('#mb').textContent='▶'}else au.play().then(()=>{on=true;$('#mb').textContent='❚❚'}).catch(()=>{$('#mt').textContent='♪ add song.mp3 to play'})};
+au.onerror=()=>{$('#mt').textContent='♪ add song.mp3 to play'};
+
+/* finale */
+$('#fin').onclick=()=>{$('#finmsg').textContent=C.finale;confetti(300);for(let i=0;i<25;i++)setTimeout(()=>heart(),i*100)};
+</script></body></html>
